@@ -1,0 +1,7 @@
+Projeto: MeuCarrinho
+
+Objetivo: 
+Acompanhar a evolução dos preços
+dos produtos de supermercado.
+
+Desenvolvedor: Meu primiero projeto Full Stack.
