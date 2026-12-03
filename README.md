@@ -1,16 +1,37 @@
-# React + Vite
+# 🛒 MeuCarrinho
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Seu histórico de compras. Seu controle sobre os preços.**
 
-Currently, two official plugins are available:
+O MeuCarrinho é uma aplicação web desenvolvida para ajudar no acompanhamento dos preços dos produtos e no controle dos gastos com compras.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A proposta é permitir que o usuário registre seus produtos e compras, acompanhe o histórico de preços e compare os valores ao longo do tempo.
 
-## React Compiler
+## ✨ Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Cadastro de produtos, com nome, marca e quantidade.
+- Registro de compras, com preço, estabelecimento e data.
+- Histórico de compras registradas.
+- Comparação de preços de um mesmo produto.
+- Cálculo automático dos gastos do mês.
+- Comparação entre os gastos do mês atual e do mês anterior.
+- Gráfico de evolução dos gastos dos últimos seis meses.
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologias utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- JavaScript
+- React
+- Vite
+- CSS
+- Recharts
+
+## 🚧 Status do projeto
+
+Em desenvolvimento.
+
+O projeto está sendo construído gradualmente, com foco no aprendizado de desenvolvimento web, organização de código e construção de aplicações.
+
+## 🎯 Objetivo
+
+Este projeto tem como objetivo desenvolver uma ferramenta simples e prática para acompanhar os gastos com compras e visualizar as variações de preços dos produtos ao longo dos meses.
+
+Também faz parte do meu processo de aprendizado e desenvolvimento de habilidades na área de tecnologia.
