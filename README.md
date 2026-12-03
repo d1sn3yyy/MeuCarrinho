@@ -1,3 +1,4 @@
+![MeuCarrinho](docs/capa-meucarrinho.png)
 # 🛒 MeuCarrinho
 
 **Seu histórico de compras. Seu controle sobre os preços.**
