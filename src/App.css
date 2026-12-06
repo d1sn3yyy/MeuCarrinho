@@ -187,7 +187,7 @@ h1 {
   font-size: 40px;
   }
   body {
-    background-color: #101714;
+    background-color: var(--bg);
     }
 
 header {
@@ -196,8 +196,8 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 20px 30px;
-  background-color: #18231e;
-  border-bottom: 1px solid #28543d;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
   }
 
 header h1 {
@@ -245,8 +245,16 @@ main {
   .card {
     flex: 1;
     padding: 20px;
-    background-color: #1c2a22;
-    border-radius: 12px;
+    background-color: var(--surface-secondary);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
   }
 
   .card h3 {

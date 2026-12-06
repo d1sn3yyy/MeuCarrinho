@@ -258,9 +258,9 @@ const dadosGrafico = Array.from({ length: 6 }, (_, index) => {
                   />
                   <Bar 
                     dataKey="gastos"
-                    fill="#4caf50"
+                    fill="#20c779"
                     radius={[8, 8, 0, 0]}
-                    activeBar={{ fill: "#70d47a" }}
+                    activeBar={{ fill: "#a3e6c1" }}
                   />
                 </BarChart>
               </ResponsiveContainer>

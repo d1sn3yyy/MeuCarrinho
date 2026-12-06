@@ -1,4 +1,9 @@
 ![MeuCarrinho](docs/capa-meucarrinho.png)
+
+<p align="center">
+  <img src="docs/capa-meucarrinho.png" alt="MeuCarrinho" width="100%" />
+</p>
+
 # 🛒 MeuCarrinho
 
 **Seu histórico de compras. Seu controle sobre os preços.**
