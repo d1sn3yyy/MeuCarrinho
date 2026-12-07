@@ -240,11 +240,12 @@ main {
   .cards {
     display: flex;
     gap: 20px;
+    align-items: stretch;
   }
 
   .card {
     flex: 1;
-    padding: 20px;
+    padding: 24px;
     background-color: var(--surface-secondary);
     border-radius: 20px;
     border: 1px solid var(--border);
@@ -255,18 +256,22 @@ main {
   .card:hover {
     transform: translateY(-4px);
     border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(32, 199, 121, 0.12);
   }
 
   .card h3 {
     margin-top: 0;
-    color: #a8c9b5;
+    color: var(--text);
     font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
   }
 
   .card p {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
     margin-bottom: 0;
+    color: var(--text-h);
   }
 
   @media (max-width: 768px) {
@@ -392,4 +397,20 @@ main {
 .preco-igual {
   color: #b0b0b0;
   font-weight: bold;
+}
+
+.grafico-container {
+  margin-top: 30px;
+  padding: 25px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.grafico-container h3 {
+  color: var(--text-h);
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 25px;
 }

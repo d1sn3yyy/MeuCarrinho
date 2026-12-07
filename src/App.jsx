@@ -235,8 +235,17 @@ const dadosGrafico = Array.from({ length: 6 }, (_, index) => {
 
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={dadosGrafico}>
-                  <CartesianGrid stroke="#34483d" strokeDasharray="3 3" />
-                  <XAxis dataKey="mes" />
+                  <CartesianGrid
+                   stroke="#26352c"
+                    strokeDasharray="3 3"
+                    vertical={false} 
+                  />
+                  <XAxis 
+                    dataKey="mes"
+                    tick={{ fill: "#91a198", fontSize: 12 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <YAxis
                     width={120}
                     tickFormatter={(valor) => 
