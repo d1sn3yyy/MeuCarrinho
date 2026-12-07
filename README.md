@@ -1,5 +1,3 @@
-![MeuCarrinho](docs/capa-meucarrinho.png)
-
 <p align="center">
   <img src="docs/capa-meucarrinho.png" alt="MeuCarrinho" width="100%" />
 </p>
