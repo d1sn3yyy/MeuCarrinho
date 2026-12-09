@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -20,14 +20,26 @@ function App() {
   const [marca, setMarca] = useState("");
   const [quantidade, setQuantidade] = useState("");
 
-  const [produtos, setProdutos] = useState([]);
+  const [produtos, setProdutos] = useState(() =>
+    carregarDados("meucarrinho_produtos")
+  );
+
+  useEffect(() => {
+    localStorage.setItem("meucarrinho_produtos", JSON.stringify(produtos));
+  }, [produtos]);
 
   const [produtoSelecionado, setProdutoSelecionado] = useState("");
   const [preco, setPreco] = useState("");
   const [loja, setLoja] = useState("");
   const [dataCompra, setDataCompra] = useState("");
 
-  const [compras, setCompras] = useState([]);
+  const [compras, setCompras] = useState(() =>
+    carregarDados("meucarrinho_compras")
+  );
+
+  useEffect(() => {
+    localStorage.setItem("meucarrinho_compras", JSON.stringify(compras));
+  }, [compras]);
 
   function adicionarProduto() {
     if (nome.trim() === "" || marca.trim() === "" || quantidade.trim() ==="") {
@@ -89,6 +101,16 @@ function registrarCompra() {
   setDataCompra("");
 
   alert("Compra registrada com sucesso!");
+}
+
+function removerCompra(index) {
+  const confirmar = window.confirm(
+    "Tem certeza que deseja remover esta compra?"
+  );
+
+  if (confirmar) {
+    setCompras(compras.filter((_, i) => i !== index));
+  }
 }
 
 function compararPrecos(compraAtual) {
@@ -162,6 +184,17 @@ const dadosGrafico = Array.from({ length: 6 }, (_, index) => {
     gastos: calcularGastosDoMes(mes, ano),
   };
 });
+
+function carregarDados(chave) {
+  try {
+    const dadosSalvos = localStorage.getItem(chave);
+
+    return dadosSalvos ? JSON.parse(dadosSalvos) : [];
+  } catch (erro) {
+    console.error("Erro ao carregar dados:", erro);
+    return [];
+  }
+}
 
   return (
         <div>
@@ -257,6 +290,14 @@ const dadosGrafico = Array.from({ length: 6 }, (_, index) => {
                   />
 
                   <Tooltip
+                    cursor={false}
+                    contentStyle={{
+                      backgroundColor: "#141b17",
+                      border: "1px solid #26352c",
+                      borderRadius: "10px",
+                      color: "#f1f5f2",
+                    }}
+                    labelStyle={{ color: "#f1f5f2" }}
                     formatter={(valor) => [
                       Number(valor).toLocaleString("pt-BR", {
                         style: "currency",
@@ -345,6 +386,9 @@ const dadosGrafico = Array.from({ length: 6 }, (_, index) => {
                   <p>Preço pago: R$ {compra.preco.toFixed(2)}</p>
                   <p>Supermercado: {compra.loja}</p>
                   <p>Data: {compra.data}</p>
+                  <button onClick={() => removerCompra(index)}>
+                    Excluir Compra
+                  </button>
 
                 {(() => {
                   const comparacao = compararPrecos(compra);
