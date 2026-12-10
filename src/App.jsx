@@ -37,6 +37,11 @@ function App() {
     carregarDados("meucarrinho_compras")
   );
 
+  const [indiceCompraEditando, setIndiceCompraEditando] = useState(null);
+
+  const [filtroMes, setFiltroMes] = useState("");
+  const [filtroLoja, setFiltroLoja] = useState("");
+
   useEffect(() => {
     localStorage.setItem("meucarrinho_compras", JSON.stringify(compras));
   }, [compras]);
@@ -59,6 +64,16 @@ function App() {
   setMarca("");
   setQuantidade("");
 }
+
+const comprasFiltradas = compras.filter((compra) => {
+  const correspomdeMes =
+    filtroMes === "" || compra.data.startsWith(filtroMes);
+
+    const correspondeLoja =
+    filtroLoja === "" || compra.loja === filtroLoja;
+
+  return correspomdeMes && correspondeLoja;
+});
 
 function removerProduto(index) {
   const novaLista = produtos.filter((produto, i) => i !== index);
@@ -93,12 +108,22 @@ function registrarCompra() {
     data: dataCompra,
   };
 
-  setCompras([...compras, novaCompra]);
+  if (indiceCompraEditando !== null) {
+    const comprasAtualizadas = compras.map((compra, index) =>
+      index === indiceCompraEditando ? novaCompra : compra
+    );
+
+    setCompras(comprasAtualizadas);
+    setIndiceCompraEditando(null);
+  } else {
+    setCompras([...compras, novaCompra]);
+  }
 
   setProdutoSelecionado("");
   setPreco("");
   setLoja("");
   setDataCompra("");
+  setIndiceCompraEditando(null);
 
   alert("Compra registrada com sucesso!");
 }
@@ -111,6 +136,25 @@ function removerCompra(index) {
   if (confirmar) {
     setCompras(compras.filter((_, i) => i !== index));
   }
+}
+
+function editarCompra(index) {
+  const compra = compras[index];
+
+  setProdutoSelecionado(
+    String(produtos.findIndex((produto) =>
+      produto.nome === compra.produto &&
+      produto.marca === compra.marca &&
+      produto.quantidade === compra.quantidade
+    ))
+  );
+
+  setPreco(String(compra.preco));
+  setLoja(compra.loja);
+  setDataCompra(compra.data);
+
+  setIndiceCompraEditando(index);
+  setPagina("Compras");
 }
 
 function compararPrecos(compraAtual) {
@@ -375,9 +419,35 @@ function carregarDados(chave) {
           <>
             <h2>Histórico</h2>
             <p>Aqui você pode visualizar suas compras anteriores.</p>
+            <div className="filtros-historico">
+              <input
+                type="month"
+                value={filtroMes}
+                onChange={(e) => setFiltroMes(e.target.value)}
+              />
+
+              <select
+                value={filtroLoja}
+                onChange={(e) => setFiltroLoja(e.target.value)}
+              >
+                <option value="">Todas os supermercados</option>
+
+                {[...new Map(
+                  compras.map((compra) => [
+                    compra.loja.trim().toLowerCase(),
+                    compra.loja.trim()
+                  ])
+                ).values()].map((loja) => (
+                  <option key={loja} value={loja}>
+                    {loja}
+                  </option>
+                ))}
+              </select>
+            </div>
+
           
             <div className="lista-produtos">
-              {compras.map((compra, index) => (
+              {comprasFiltradas.map((compra, index) => (
                 <div className="produto-item" key={index}>
                   <h4>{compra.produto}</h4>
 
@@ -388,6 +458,9 @@ function carregarDados(chave) {
                   <p>Data: {compra.data}</p>
                   <button onClick={() => removerCompra(index)}>
                     Excluir Compra
+                  </button>
+                  <button onClick={() => editarCompra(index)}>
+                    Editar compra
                   </button>
 
                 {(() => {
@@ -482,7 +555,9 @@ function carregarDados(chave) {
               />
 
               <button onClick={registrarCompra}>
-                Registrar Compra
+                {indiceCompraEditando !== null 
+                ? "Salvar Alterações" 
+                : "Registrar Compra"}
               </button>
             </div>
           </div>
