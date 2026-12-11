@@ -447,8 +447,11 @@ function carregarDados(chave) {
 
           
             <div className="lista-produtos">
-              {comprasFiltradas.map((compra, index) => (
-                <div className="produto-item" key={index}>
+              {comprasFiltradas.map((compra) => {
+                const indexOriginal = compras.indexOf(compra);
+
+                return (
+                <div className="produto-item" key={indexOriginal}>
                   <h4>{compra.produto}</h4>
 
                   <p>Marca: {compra.marca}</p>
@@ -456,10 +459,10 @@ function carregarDados(chave) {
                   <p>Preço pago: R$ {compra.preco.toFixed(2)}</p>
                   <p>Supermercado: {compra.loja}</p>
                   <p>Data: {compra.data}</p>
-                  <button onClick={() => removerCompra(index)}>
+                  <button onClick={() => removerCompra(indexOriginal)}>
                     Excluir Compra
                   </button>
-                  <button onClick={() => editarCompra(index)}>
+                  <button onClick={() => editarCompra(indexOriginal)}>
                     Editar compra
                   </button>
 
@@ -499,7 +502,8 @@ function carregarDados(chave) {
                   );
               })()}
             </div>
-           ))}
+                );
+              })}
           </div>
           </>
         )}
