@@ -33,6 +33,8 @@ function App() {
   const [loja, setLoja] = useState("");
   const [dataCompra, setDataCompra] = useState("");
 
+  const [ordemData, setOrdemData] = useState("maisRecentes");
+
   const [compras, setCompras] = useState(() =>
     carregarDados("meucarrinho_compras")
   );
@@ -73,6 +75,13 @@ const comprasFiltradas = compras.filter((compra) => {
     filtroLoja === "" || compra.loja === filtroLoja;
 
   return correspomdeMes && correspondeLoja;
+})
+.sort((a, b) => {
+  if (ordemData === "maisRecentes") {
+    return new Date(b.data) - new Date(a.data);
+  } 
+
+  return new Date(a.data) - new Date(b.data);
 });
 
 function removerProduto(index) {
@@ -442,6 +451,14 @@ function carregarDados(chave) {
                     {loja}
                   </option>
                 ))}
+              </select>
+
+              <select
+                value={ordemData}
+                onChange={(e) => setOrdemData(e.target.value)}
+              >
+                <option value="maisRecentes">Mais recentes</option>
+                <option value="maisAntigas">Mais antigas</option>
               </select>
             </div>
 
