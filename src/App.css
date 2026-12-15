@@ -414,3 +414,39 @@ main {
   margin-top: 0;
   margin-bottom: 25px;
 }
+
+.resumo-historico {
+  display: flex;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.resumo-historico > div {
+  flex: 1;
+  padding: 22px;
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.resumo-historico h3 {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 0;
+}
+
+.resumo-historico p {
+  color: var(--accent);
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+@media (max-weidth: 600px) {
+  .resumo-historico {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

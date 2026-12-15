@@ -68,13 +68,13 @@ function App() {
 }
 
 const comprasFiltradas = compras.filter((compra) => {
-  const correspomdeMes =
+  const correspondeMes =
     filtroMes === "" || compra.data.startsWith(filtroMes);
 
     const correspondeLoja =
     filtroLoja === "" || compra.loja === filtroLoja;
 
-  return correspomdeMes && correspondeLoja;
+  return correspondeMes && correspondeLoja;
 })
 .sort((a, b) => {
   if (ordemData === "maisRecentes") {
@@ -83,6 +83,12 @@ const comprasFiltradas = compras.filter((compra) => {
 
   return new Date(a.data) - new Date(b.data);
 });
+
+const totalFiltrado = comprasFiltradas.reduce((soma, compra) => {
+  return soma + compra.preco;
+}, 0);
+
+const quantidadeComprasFiltradas = comprasFiltradas.length;
 
 function removerProduto(index) {
   const novaLista = produtos.filter((produto, i) => i !== index);
@@ -462,6 +468,22 @@ function carregarDados(chave) {
               </select>
             </div>
 
+            <div className="resumo-historico">
+              <div>
+                <h3>Total gasto</h3>
+                <p>
+                  {totalFiltrado.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL",
+                  })}
+                </p>
+              </div>
+
+              <div>
+                <h3>Compras encontradas</h3>
+                <p>{quantidadeComprasFiltradas}</p>
+              </div>
+            </div>
           
             <div className="lista-produtos">
               {comprasFiltradas.map((compra) => {
