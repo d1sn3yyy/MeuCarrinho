@@ -444,9 +444,31 @@ main {
   margin-bottom: 0;
 }
 
-@media (max-weidth: 600px) {
+@media (max-width: 600px) {
   .resumo-historico {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .filtros-historico {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .filtros-historico input,
+  .filtros-historico select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filtros-historico input,
+  .filtros-historico select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface-secondary);
+    color: var(--text-h);
+    font-size: 14px;
   }
 }
