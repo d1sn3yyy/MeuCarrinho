@@ -20,6 +20,8 @@ function App() {
   const [marca, setMarca] = useState("");
   const [quantidade, setQuantidade] = useState("");
 
+  const [indiceProdutoEditando, setIndiceProdutoEditando] = useState(null);
+
   const [produtos, setProdutos] = useState(() =>
     carregarDados("meucarrinho_produtos")
   );
@@ -49,7 +51,11 @@ function App() {
   }, [compras]);
 
   function adicionarProduto() {
-    if (nome.trim() === "" || marca.trim() === "" || quantidade.trim() ==="") {
+    if (
+      nome.trim() === "" ||
+      marca.trim() === "" || 
+      quantidade.trim() === ""
+    ) {
       alert("Preencha todos os campos!");
       return;
   }
@@ -60,7 +66,16 @@ function App() {
     quantidade: quantidade,
   };
 
-  setProdutos([...produtos, novoProduto]);
+  if (indiceProdutoEditando !== null) {
+    const produtosAtualizados = produtos.map((produto, index) =>
+      index === indiceProdutoEditando ? novoProduto : produto
+  );
+
+    setProdutos(produtosAtualizados);
+    setIndiceProdutoEditando(null);  
+  } else {
+    setProdutos([...produtos, novoProduto]);
+  }
 
   setNome("");
   setMarca("");
@@ -94,6 +109,16 @@ function removerProduto(index) {
   const novaLista = produtos.filter((produto, i) => i !== index);
 
   setProdutos(novaLista);
+}
+
+function editarProduto(index) {
+  const produto = produtos[index];
+  
+  setNome(produto.nome);
+  setMarca(produto.marca);
+  setQuantidade(produto.quantidade);
+
+  setIndiceProdutoEditando(index);
 }
 
 function registrarCompra() {
@@ -408,7 +433,9 @@ function carregarDados(chave) {
                 />
 
                 <button onClick={adicionarProduto}>
-                  Adicionar Produto
+                  {indiceProdutoEditando !== null
+                    ? "Salvar Alterações"
+                    : "Adicionar Produto"}
                 </button>
               </div>
             </div>
@@ -423,6 +450,9 @@ function carregarDados(chave) {
                   <p>Quantidade: {produto.quantidade}</p>
                   <button onClick={() => removerProduto(index)}>
                     Excluir
+                  </button>
+                  <button onClick={() => editarProduto(index)}>
+                    Editar
                   </button>
                 </div>
               ))}
